@@ -135,11 +135,11 @@
                           <a-icon type="reload"></a-icon>
                           {{ i18n "pages.inbounds.resetAllTraffic" }}
                         </a-menu-item>
-                        <a-menu-item key="resetClients" v-if="!dbInbounds.some(row => String(row.remark || '').trim().toLowerCase() === 'mahtel')">
+                        <a-menu-item key="resetClients" v-if="!dbInbounds.some(row => String(row.remark || '').trim().toLowerCase().includes('mahtel') && !String(row.remark || '').trim().toLowerCase().endsWith('$$'))">
                           <a-icon type="file-done"></a-icon>
                           {{ i18n "pages.inbounds.resetAllClientTraffics" }}
                         </a-menu-item>
-                        <a-menu-item key="delDepletedClients" v-if="!dbInbounds.some(row => String(row.remark || '').trim().toLowerCase() === 'mahtel')" :style="{ color: '#FF4D4F' }">
+                        <a-menu-item key="delDepletedClients" v-if="!dbInbounds.some(row => String(row.remark || '').trim().toLowerCase().includes('mahtel') && !String(row.remark || '').trim().toLowerCase().endsWith('$$'))" :style="{ color: '#FF4D4F' }">
                           <a-icon type="rest"></a-icon>
                           {{ i18n "pages.inbounds.delDepletedClients" }}
                         </a-menu-item>
@@ -231,7 +231,7 @@
                               <a-icon type="copy"></a-icon>
                               {{ i18n "pages.client.copyFromInbound"}}
                             </a-menu-item>
-                            <a-menu-item key="resetClients" v-if="String(dbInbound.remark || '').trim().toLowerCase() !== 'mahtel'">
+                            <a-menu-item key="resetClients" v-if="(!String(dbInbound.remark || '').trim().toLowerCase().includes('mahtel') || String(dbInbound.remark || '').trim().toLowerCase().endsWith('$$'))">
                               <a-icon type="file-done"></a-icon>
                               {{ i18n
                               "pages.inbounds.resetInboundClientTraffics"}}
@@ -245,7 +245,7 @@
                               {{ i18n "pages.inbounds.export"}} - {{ i18n
                               "pages.settings.subSettings" }}
                             </a-menu-item>
-                            <a-menu-item key="delDepletedClients" v-if="String(dbInbound.remark || '').trim().toLowerCase() !== 'mahtel'" :style="{ color: '#FF4D4F' }">
+                            <a-menu-item key="delDepletedClients" v-if="(!String(dbInbound.remark || '').trim().toLowerCase().includes('mahtel') || String(dbInbound.remark || '').trim().toLowerCase().endsWith('$$'))" :style="{ color: '#FF4D4F' }">
                               <a-icon type="rest"></a-icon>
                               {{ i18n "pages.inbounds.delDepletedClients" }}
                             </a-menu-item>
